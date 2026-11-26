@@ -1,6 +1,6 @@
 from rest_framework.permissions import BasePermission
 
-class IsAdminUser(BasePermission):
+class IsOwner(BasePermission):
     def has_permission(self, request, view):
        if  request.user.role=="trainer":
             return True

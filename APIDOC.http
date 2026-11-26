@@ -63,7 +63,7 @@ Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
     "expertise_areas": "Web development, REST APIs, database design",
     "qualification": "B.Tech in Computer Science",
     "languages": "Python, JavaScript, SQL ,Django",
-    "experience_years": "3",
+    "experience_years": "4",
     "githuburl": "https://github.com/example-user",
     "linkedurl": "https://www.linkedin.com/in/example-user"
   }
@@ -73,3 +73,151 @@ Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
 GET http://127.0.0.1:8000/accounts/profile/me/
 Accept: application/json
 Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+
+#=====================course endpoints======================================================
+
+#api call for list courses
+###
+GET http://127.0.0.1:8000/course/courses/
+Accept: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+#api call for add courses
+###
+POST http://127.0.0.1:8000/course/courses/
+Content-Type: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+{
+    "title": "Django Web Development",
+    "description": "Learn Django framework, models, views, templates, ORM and REST APIs.",
+    "duration": "03:00:00",
+    "price": "25000.00",
+    "language": "Python, Django",
+    "status": "active"
+}
+
+#api call for retrive an course
+###
+GET http://127.0.0.1:8000/course/courses/1/
+Accept: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+#api call for update course
+###
+PUT http://127.0.0.1:8000/course/courses/10/
+Content-Type: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+
+
+#api call delete course
+###
+DELETE http://127.0.0.1:8000/course/courses/3/
+Accept: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+
+#=====================module endpoints==============================
+#api call for add module
+###
+POST http://127.0.0.1:8000/module/course/5/modules/
+Content-Type: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+{
+    "title": "Django Models and ORM",
+    "description": "Learn model creation, database relationships, migrations and ORM queries."
+}
+
+
+#api call for fetching module detail
+###
+GET http://127.0.0.1:8000/module/modules/1/
+Accept: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+#api call for upadting module
+###
+PUT http://127.0.0.1:8000/module/modules/10/
+Content-Type: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+
+ {"id": 10,
+        "title": "Django Models and ORM",
+        "description": "Learn model creation, database relationships, migrations and ORM queries in django.",
+        "created_at": "2026-11-26T13:08:12.977863Z",
+        "updated_at": "2026-11-26T13:08:12.977885Z",
+        "module_number": 2,
+        "course": 5,
+        "trainer": 4}
+
+
+#api call for deleting module
+###
+DELETE http://127.0.0.1:8000/module/modules/1/
+Accept: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+
+#===========lesson endpoints=========================================================================
+#api call for add lesson
+###
+POST http://127.0.0.1:8000/lesson/module/6/lessons/
+Content-Type: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+{
+    "title": "Installing Python and Setting Up VS Code",
+    "description": "Learn how to install Python, configure VS Code and run your first Python program.",
+    "duration": "00:20:00",
+    "video_url": "https://www.youtube.com/watch?v=YYXdXT2l-Gg",
+    "order": 2
+}
+
+#api call for retrieve lesson
+###
+GET http://127.0.0.1:8000/lesson/lessons/2/
+Accept: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+
+#api call for update lesson
+###
+PUT http://127.0.0.1:8000/lesson/lessons/2/
+Content-Type: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+{
+  "id": 2,
+  "title": "Installing Python and Setting Up VS Code",
+  "description": "Learn how to install Python, configure VS Code and run your first Python program.",
+  "duration": "00:30:00",
+  "video_url": "https://www.youtube.com/watch?v=YYXdXT2l-Gg",
+  "order": 2,
+  "created_at": "2026-11-26T14:55:32.538365Z",
+  "updated_at": "2026-11-26T14:55:32.538420Z",
+  "module": 6,
+  "trainer": 4
+  }
+
+#api call for delete lesson
+###
+DELETE http://127.0.0.1:8000/lesson/lessons/1/
+Accept: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+
+
+
+
+
+
+
+
+ 
+
+
+

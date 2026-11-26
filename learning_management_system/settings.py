@@ -43,7 +43,10 @@ INSTALLED_APPS = [
     "rest_framework",
     "accounts",
     "rest_framework.authtoken",
-    "rest_framework_simplejwt"
+    "rest_framework_simplejwt",
+    "course",
+    "module",
+    "lesson"
     
 ]
 

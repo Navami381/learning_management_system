@@ -8,7 +8,7 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from accounts.models import User,StudentProfile,TrainerProfile
 from accounts.serializers import UserSerializer,StudentSerializer,TrainerProfileSerializer
-from accounts.permissions import IsAdminUser
+from accounts.permissions import IsOwner
 
 # Create your views here.
 class AdminCreateView(APIView):
@@ -37,7 +37,7 @@ class StudentCreateView(APIView):
 
 class TrainerProfileUpdateView(APIView):
     authentication_classes = [authentication.TokenAuthentication]
-    permission_classes = [permissions.IsAuthenticated, IsAdminUser]
+    permission_classes = [permissions.IsAuthenticated, IsOwner]
 
     def put(self,request):
 
@@ -61,7 +61,7 @@ class TrainerProfileUpdateView(APIView):
 
 class TrainerProfileMeView(APIView):
     authentication_classes = [authentication.TokenAuthentication]
-    permission_classes = [permissions.IsAuthenticated, IsAdminUser]
+    permission_classes = [permissions.IsAuthenticated, IsOwner]
 
     def get(self,request):
 
