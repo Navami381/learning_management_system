@@ -72,7 +72,7 @@ def send_invitation_mail(sender,instance,created,*args,**kwargs):
          "you have succesfully created account in studentprofile .",
         ""
         "navamipm2020@gmail.com",
-        ["anjithkallada1500@gmail.com"]
+        ["navamipm2020@gmail.com"]
         
             )
 post_save.connect(send_invitation_mail,sender=User)

@@ -26,5 +26,7 @@ urlpatterns = [
 
     path("module/",include("module.urls")),
 
-    path("lesson/",include("lesson.urls"))
+    path("lesson/",include("lesson.urls")),
+
+    path("enrollment/",include("enrollment.urls"))
 ]

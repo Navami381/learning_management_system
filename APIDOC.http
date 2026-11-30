@@ -27,10 +27,10 @@ POST http://127.0.0.1:8000/accounts/student/register/
 Content-Type: application/json
 
 {
-    "username":"anjithRanjithan1",
-    "email":"anjithkallada1500@gmail.com",
-    "password":"anjith12345",
-    "phone":"8865423130"
+    "username":"navamipm",
+    "email":"navamipm@gmail.com",
+    "password":"navami1234",
+    "phone":"8865423179"
 }
 
 #api call for jwt pair for student
@@ -39,8 +39,8 @@ POST http://127.0.0.1:8000/accounts/jwt/token/
 Content-Type:  application/json
 
 {
-    "username":"9865423139",
-    "password":"anjith123"
+    "username":"navamipm",
+    "password":"navami1234"
 }
 
 #api call for refresh token
@@ -49,7 +49,7 @@ POST http://127.0.0.1:8000/accounts/jwt/token/refresh/
 Content-Type: application/json
 
 {
-  "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTE0MTk1MSwiaWF0IjoxNzk1MDU1NTUxLCJqdGkiOiJlMzMxYmU3NmJjNzE0OGI2YjVhMTQ2NTY5NWUwYmIyYiIsInVzZXJfaWQiOiIyIn0.I9Ig_Dbvd8ByE1E9ImzJlCa0Am3HA7PgF6sODdSHXCE"
+  "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjEyNTMzNSwiaWF0IjoxNzk2MDM4OTM1LCJqdGkiOiJmMTgwZmExYmE2ZTc0YWU2OWJlYTYyY2IxMzEyZGE2YSIsInVzZXJfaWQiOiI4In0.utVLuoafDXEBVcXixonGQmOmi8WrbTqUepj1NV6JSm4"
 }
 
 
@@ -209,6 +209,49 @@ DELETE http://127.0.0.1:8000/lesson/lessons/1/
 Accept: application/json
 Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
 
+
+
+#=============enrollment endpoints=======================================================
+
+#api call for create enrollment
+###
+POST http://127.0.0.1:8000/enrollment/course/4/enroll/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDM4NjE0LCJpYXQiOjE3OTYwMzgzMTQsImp0aSI6ImFhOGVjN2IzYWM2ODRiMDc5ZWVhMDU5ZTkyNjRlMzY2IiwidXNlcl9pZCI6IjgifQ.ji3jJMiZjAdFNw5C7BxN-GzGIXK4YGsokbVlBEn_0tg
+
+{
+    "status":"enrolled"
+}
+
+#api call for list enrollments
+###
+GET http://127.0.0.1:8000/enrollment/enroll/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDM5MjQ4LCJpYXQiOjE3OTYwMzg5NDgsImp0aSI6Ijc4Nzg2OTc4MGVlNzQ5MGJiMTNlMTNkMmMxYzU1NzhmIiwidXNlcl9pZCI6IjgifQ.LXZqGvlKwbJrp1qsFqxTFiVRntEBX18i5iRem2OEafY
+
+
+#api call for retreive enrollment
+###
+GET http://127.0.0.1:8000/enrollment/enroll/1/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDM5MjQ4LCJpYXQiOjE3OTYwMzg5NDgsImp0aSI6Ijc4Nzg2OTc4MGVlNzQ5MGJiMTNlMTNkMmMxYzU1NzhmIiwidXNlcl9pZCI6IjgifQ.LXZqGvlKwbJrp1qsFqxTFiVRntEBX18i5iRem2OEafY
+
+#api call for update enrollment
+###
+PUT http://127.0.0.1:8000/enrollment/enroll/1/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDM5NjY4LCJpYXQiOjE3OTYwMzkzNjgsImp0aSI6Ijg2OWM3MmU3YjI4ODRiZDk5NTEwY2ZlNzE3NDUxOTY2IiwidXNlcl9pZCI6IjgifQ.AbEWNe5avhJllVSOeG-N8FcgTkVrLah2AEiJ6v4KU4M
+
+{
+    "status":"completed"
+}
+
+
+#api call for delete enrollment
+###
+DELETE http://127.0.0.1:8000/enrollment/enroll/1/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDM5NjY4LCJpYXQiOjE3OTYwMzkzNjgsImp0aSI6Ijg2OWM3MmU3YjI4ODRiZDk5NTEwY2ZlNzE3NDUxOTY2IiwidXNlcl9pZCI6IjgifQ.AbEWNe5avhJllVSOeG-N8FcgTkVrLah2AEiJ6v4KU4M
 
 
 
