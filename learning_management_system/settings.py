@@ -47,7 +47,8 @@ INSTALLED_APPS = [
     "course",
     "module",
     "lesson",
-    "enrollment"
+    "enrollment",
+    "review"
     
 ]
 

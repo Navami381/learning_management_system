@@ -49,7 +49,7 @@ POST http://127.0.0.1:8000/accounts/jwt/token/refresh/
 Content-Type: application/json
 
 {
-  "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjEyNTMzNSwiaWF0IjoxNzk2MDM4OTM1LCJqdGkiOiJmMTgwZmExYmE2ZTc0YWU2OWJlYTYyY2IxMzEyZGE2YSIsInVzZXJfaWQiOiI4In0.utVLuoafDXEBVcXixonGQmOmi8WrbTqUepj1NV6JSm4"
+  "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjY0NzYzNSwiaWF0IjoxNzk2NTYxMjM1LCJqdGkiOiIyNzMyOGQyODQ2ZmM0MDA1OWM2OTJlZmY1NzU4YzA3ZiIsInVzZXJfaWQiOiI4In0.f5mkmQ4sbH-Ofdttp9VuVLwxmKZuSlZLWlRrKbLkDTY"
 }
 
 
@@ -253,6 +253,56 @@ DELETE http://127.0.0.1:8000/enrollment/enroll/1/
 Accept: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDM5NjY4LCJpYXQiOjE3OTYwMzkzNjgsImp0aSI6Ijg2OWM3MmU3YjI4ODRiZDk5NTEwY2ZlNzE3NDUxOTY2IiwidXNlcl9pZCI6IjgifQ.AbEWNe5avhJllVSOeG-N8FcgTkVrLah2AEiJ6v4KU4M
 
+
+
+
+
+
+#===========================review endpoints=====================================================================================
+#api call create review
+###
+POST http://127.0.0.1:8000/review/course/4/reviews/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTYxNTUwLCJpYXQiOjE3OTY1NjEyNTAsImp0aSI6IjQ0NWY0MDFiMDdlNDRmZmU5OGVhMWMzZDg1MTAwNDk2IiwidXNlcl9pZCI6IjgifQ.daH6239YwfHRDC4kUh1CXd-tU9W4oj02sVETrK2nWs0
+
+{
+    "feedback":"very good",
+    "rating":5
+}
+
+#api call for list reviews
+###
+GET http://127.0.0.1:8000/review/reviews/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTYxNTUwLCJpYXQiOjE3OTY1NjEyNTAsImp0aSI6IjQ0NWY0MDFiMDdlNDRmZmU5OGVhMWMzZDg1MTAwNDk2IiwidXNlcl9pZCI6IjgifQ.daH6239YwfHRDC4kUh1CXd-tU9W4oj02sVETrK2nWs0
+
+#api call update reviews
+###
+PUT http://127.0.0.1:8000/review/reviews/1/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTYxNTUwLCJpYXQiOjE3OTY1NjEyNTAsImp0aSI6IjQ0NWY0MDFiMDdlNDRmZmU5OGVhMWMzZDg1MTAwNDk2IiwidXNlcl9pZCI6IjgifQ.daH6239YwfHRDC4kUh1CXd-tU9W4oj02sVETrK2nWs0
+
+{
+   "id": 1,
+    "feedback": "good",
+    "rating": 4,
+    "created_at": "2026-12-06T12:47:55.200555Z",
+    "updated_at": "2026-12-06T12:47:55.200600Z",
+    "student": 8,
+    "course": 4
+}
+
+#api call for retreive review
+###
+GET http://127.0.0.1:8000/review/reviews/1/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTYxNTUwLCJpYXQiOjE3OTY1NjEyNTAsImp0aSI6IjQ0NWY0MDFiMDdlNDRmZmU5OGVhMWMzZDg1MTAwNDk2IiwidXNlcl9pZCI6IjgifQ.daH6239YwfHRDC4kUh1CXd-tU9W4oj02sVETrK2nWs0
+
+#api call for delete review
+###
+DELETE GET http://127.0.0.1:8000/review/reviews/1/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTYxNTUwLCJpYXQiOjE3OTY1NjEyNTAsImp0aSI6IjQ0NWY0MDFiMDdlNDRmZmU5OGVhMWMzZDg1MTAwNDk2IiwidXNlcl9pZCI6IjgifQ.daH6239YwfHRDC4kUh1CXd-tU9W4oj02sVETrK2nWs0
 
 
 
