@@ -30,5 +30,7 @@ urlpatterns = [
 
     path("enrollment/",include("enrollment.urls")),
 
-    path("review/",include("review.urls"))
+    path("review/",include("review.urls")),
+
+    path("task/",include("task.urls"))
 ]

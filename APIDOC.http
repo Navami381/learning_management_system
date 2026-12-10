@@ -300,14 +300,60 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
 
 #api call for delete review
 ###
-DELETE GET http://127.0.0.1:8000/review/reviews/1/
+DELETE http://127.0.0.1:8000/review/reviews/1/
 Accept: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTYxNTUwLCJpYXQiOjE3OTY1NjEyNTAsImp0aSI6IjQ0NWY0MDFiMDdlNDRmZmU5OGVhMWMzZDg1MTAwNDk2IiwidXNlcl9pZCI6IjgifQ.daH6239YwfHRDC4kUh1CXd-tU9W4oj02sVETrK2nWs0
 
 
 
 
+#======================task endpoints============================================================================
+#api call for creating task
+###
+POST http://127.0.0.1:8000/task/module/6/tasks/
+Content-Type: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
 
+{
+    "title": "Python Operators",
+    "description": "Write programs using arithmetic, comparison and logical operators."
+}
+
+#api call list tasks
+###
+GET  http://127.0.0.1:8000/task/tasks/
+Accept: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+#api call for update task
+###
+PUT http://127.0.0.1:8000/task/tasks/2/
+Content-Type: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+{
+    "id": 2,
+    "title": "Python Operators",
+    "description": "Write programs using arithmetic, relational and logical operators.",
+    "file": null,
+    "created_at": "2026-12-10T05:29:29.989170Z",
+    "updated_at": "2026-12-10T05:29:29.989201Z",
+    "module": 6,
+    "trainer": 4
+  }
+
+#api call for retrive tasks
+###
+GET http://127.0.0.1:8000/task/tasks/2/
+Accept: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
+
+
+#api call for delete tasks
+###
+DELETE http://127.0.0.1:8000/task/tasks/2/
+Accept: application/json
+Authorization: Token 97301956c513419df4d3f73f63867e9c23e3794c
 
 
  
